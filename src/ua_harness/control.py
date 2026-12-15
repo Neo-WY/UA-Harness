@@ -19,8 +19,11 @@ class Action:
 
 
 def utility(action, programs, belief, rng, samples, cost_weight):
-    dependencies = {v for p in programs for v in p.variables}
-    if action.variable not in dependencies or action.family in belief.families:
+    if not isinstance(samples, int) or isinstance(samples, bool) or samples < 1:
+        raise ValueError("Predictive sample count must be a positive integer")
+    # An indirect measurement can inform the answer through joint correlations.
+    # Only absent variables and repeated evidence can be safely excluded here.
+    if action.variable not in belief.particles[0] or action.family in belief.families:
         return -math.inf
     future = 0.0
     for _ in range(samples):

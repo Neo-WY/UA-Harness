@@ -13,6 +13,7 @@ def evaluate(distributions, labels, bins=10):
     for b in range(bins):
         group = [r for r in rows if min(int(r[0]*bins),bins-1)==b]
         if group: ece += abs(sum(c-a for c,a in group))/len(rows)
-    ordered = sorted(rows,reverse=True)
+    # Stable ties preserve input order; never rank using ground-truth correctness.
+    ordered = sorted(rows, key=lambda row: row[0], reverse=True)
     curve = [{"coverage":i/len(rows),"risk":1-sum(a for _,a in ordered[:i])/i} for i in range(1,len(rows)+1)]
     return {"accuracy":sum(a for _,a in rows)/len(rows),"ece":ece,"brier":brier/len(rows),"risk_coverage":curve}

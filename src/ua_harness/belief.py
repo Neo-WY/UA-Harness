@@ -11,6 +11,10 @@ class Belief:
     def __post_init__(self):
         if not self.particles:
             raise ValueError("At least one joint particle is required")
+        self.particles = [dict(p) for p in self.particles]
+        if isinstance(self.families, str) or any(not isinstance(f, str) or not f for f in self.families):
+            raise ValueError("Families must be nonempty identifiers")
+        self.families = frozenset(self.families)
         keys = set(self.particles[0])
         if any(set(p) != keys or any(not math.isfinite(v) for v in p.values()) for p in self.particles):
             raise ValueError("Particles must share finite-valued variables")
@@ -18,10 +22,12 @@ class Belief:
             self.weights = [1.0] * len(self.particles)
         if len(self.weights) != len(self.particles) or any(w < 0 or not math.isfinite(w) for w in self.weights):
             raise ValueError("Invalid weights")
-        total = sum(self.weights)
-        if total <= 0:
+        scale = max(self.weights)
+        if scale <= 0:
             raise ValueError("Zero posterior support")
-        self.weights = [w / total for w in self.weights]
+        scaled = [w / scale for w in self.weights]
+        total = math.fsum(scaled)
+        self.weights = [w / total for w in scaled]
 
     @property
     def ess(self):

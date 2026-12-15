@@ -17,9 +17,11 @@ class ResidualModel:
 
     @classmethod
     def fit(cls, observed, truth, tolerance):
-        if len(observed) != len(truth) or len(truth) < 2 or tolerance <= 0:
+        if len(observed) != len(truth) or len(truth) < 2 or not math.isfinite(tolerance) or tolerance <= 0:
             raise ValueError("Need paired calibration data and positive tolerance")
         errors = [o-t for o,t in zip(observed, truth)]
+        if any(not math.isfinite(e) for e in errors):
+            raise ValueError("Calibration residuals must be finite")
         return cls(mean(errors), max(pstdev(errors), 1e-6), sum(abs(e)<=tolerance for e in errors)/len(errors))
 
     def sample(self, truth, rng):

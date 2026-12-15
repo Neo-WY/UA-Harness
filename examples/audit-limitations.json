@@ -1,0 +1,7 @@
+{
+  "unsupported_audio_path_accepted": true,
+  "misspecified_prior_confidence": 1.0,
+  "misspecified_prior_ess": 100.0,
+  "nearly_identical_timestamps_entropy_nats": 4.605170185988091,
+  "numeric_answer_classes": 100
+}

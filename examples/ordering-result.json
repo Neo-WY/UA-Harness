@@ -1,15 +1,15 @@
 {
   "answer": "dog.start",
   "distribution": {
-    "dog.start": 0.9999966857673565,
-    "horn.start": 3.314232643320667e-06
+    "dog.start": 0.9999966857673567,
+    "horn.start": 3.314232643320668e-06
   },
   "stop_reason": "no_useful_action",
   "spent": 2.0,
   "trace": [
     {
       "action": "local_dog",
-      "utility": 0.15353814824086848,
+      "utility": 0.15353814824086845,
       "observation": 1.95,
       "before": {
         "dog.start": 0.671875,
@@ -19,11 +19,11 @@
     },
     {
       "action": "local_horn",
-      "utility": 0.16619150707251729,
+      "utility": 0.1661915070725178,
       "observation": 2.45,
       "before": {
-        "dog.start": 0.8898064630141894,
-        "horn.start": 0.1101935369858115
+        "dog.start": 0.8898064630141886,
+        "horn.start": 0.1101935369858114
       },
       "ess": 45.99529396234905
     }
