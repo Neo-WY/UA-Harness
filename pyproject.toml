@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ua-harness"
+version = "0.1.0"
+description = "Executable uncertainty propagation for audio reasoning"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+ua-harness = "ua_harness.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
